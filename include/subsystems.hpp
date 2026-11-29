@@ -14,4 +14,4 @@ inline pros::MotorGroup intake({6}); // something about pins
 // inline pros::Motor rollerToggles(16);
 inline pros::Motor wrist(14); // flips the pin from the intake onto the claw
 // inline pros::Rotation wristRotation(14);
-inline pros::Motor claw(-1); // its a claw
+inline pros::Motor claw(-20); // its a claw
