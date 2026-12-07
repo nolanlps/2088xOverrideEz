@@ -9,6 +9,7 @@ extern Drive chassis;
 
 
 inline pros::MotorGroup lift({3, -9}); // moonshot type lift
+inline pros::Rotation liftRotation(19);
 inline pros::MotorGroup intake({6}); // something about pins
 // inline pros::Rotation toggleRotation(12);
 // inline pros::Motor rollerToggles(16);

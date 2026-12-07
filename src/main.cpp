@@ -30,19 +30,30 @@ ez::tracking_wheel horiz_tracker(21, 2.0, 0);  // This tracking wheel is perpend
  * to keep execution time for this mode under a few seconds.
  */
 
-void pidLoops(void* param) {
+void flipperFunc(void* param) {
 	while (true) {
 		flipperLoop();
 		pros::delay(10);
 	}
 }
 
+void liftFunc(void* param) {
+	while (true) {
+		liftLoop();
+		pros::delay(10);
+	}
+}
+
+pros::Task* liftTask = nullptr;
+pros::Task* flipperTask = nullptr;
+
 void initialize() {
   // Print our branding over your terminal :D
   ez::ez_template_print();
 
   pros::delay(500);  // Stop the user from doing anything while legacy ports configure
-	pros::Task pidTask(pidLoops, nullptr, "PID Tasks");
+flipperTask = new pros::Task(flipperFunc, nullptr, "Flipper PID");
+liftTask    = new pros::Task(liftFunc, nullptr, "Lift PID");
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
   //  - change `back` to `front` if the tracking wheel is in front of the midline
   //  - ignore this if you aren't using a horizontal tracker
@@ -66,32 +77,14 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-                                {"right3\n\nscore 3 on one pin bro", right3pin},
-                        {"left3\n\nscore 3 on one pin bro", left3pin},
-
-                                {"skills\n\nlike left but iwth matchlads", skills},
-
-
-
+{"right3\n\nscore 3 on one pin bro", right3pin},
+{"left3\n\nscore 3 on one pin bro", left3pin},
+{"right4\n\nextra wallpin", right4pin},
+{"left4\n\nextra wallpin", left4pin},
+{"skills\n\nlike left but iwth matchlads", skills},
 
 
 
-
-
-
-      {"Drive\n\nDrive forward and come back", drive_example},
-      {"Turn\n\nTurn 3 times.", turn_example},
-      {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
-      {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
-      {"Swing Turn\n\nSwing in an 'S' curve", swing_example},
-      {"Motion Chaining\n\nDrive forward, turn, and come back, but blend everything together :D", motion_chaining},
-      {"Combine all 3 movements", combining_movements},
-      {"Interference\n\nAfter driving forward, robot performs differently if interfered or not", interfered_example},
-      {"Simple Odom\n\nThis is the same as the drive example, but it uses odom instead!", odom_drive_example},
-      {"Pure Pursuit\n\nGo to (0, 30) and pass through (6, 10) on the way.  Come back to (0, 0)", odom_pure_pursuit_example},
-      {"Pure Pursuit Wait Until\n\nGo to (24, 24) but start running an intake once the robot passes (12, 24)", odom_pure_pursuit_wait_until_example},
-      {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
-      {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
   });
 
@@ -262,6 +255,7 @@ void ez_template_extras() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+    if (liftTask != nullptr) liftTask->suspend();
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
   while (true) {
@@ -278,7 +272,7 @@ void opcontrol() {
     // Put more user control code here!
     // . . .
 
-    // el toggles
+    // el filpper
 if (master.get_digital(DIGITAL_RIGHT)) {
 setTarget(37);
 		} else {
@@ -303,6 +297,7 @@ lift.move_voltage(12000);
 lift.move_voltage(0);
 		}
 
+    //toggles/intake
 if (master.get_digital(DIGITAL_B)) {
 intake.move_voltage(-12000);
 claw.move_voltage(-12000);
