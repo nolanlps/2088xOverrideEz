@@ -77,10 +77,11 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+    {"left4\n\nextra wallpin", left4pin},
 {"right3\n\nscore 3 on one pin bro", right3pin},
 {"left3\n\nscore 3 on one pin bro", left3pin},
 {"right4\n\nextra wallpin", right4pin},
-{"left4\n\nextra wallpin", left4pin},
+
 {"skills\n\nlike left but iwth matchlads", skills},
 
 
@@ -89,6 +90,7 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
   });
 
   // Initialize chassis and auton selector
+  liftRotation.reset_position();
   chassis.initialize();
   ez::as::initialize();
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
@@ -219,14 +221,14 @@ void ez_template_extras() {
     //  When enabled:
     //  * use A and Y to increment / decrement the constants
     //  * use the arrow keys to navigate the constants
-    if (master.get_digital_new_press(DIGITAL_X))
+    if (master.get_digital_new_press(DIGITAL_A))
       chassis.pid_tuner_toggle();
 
     // Trigger the selected autonomous routine
-    if (master.get_digital(DIGITAL_B) && master.get_digital(DIGITAL_DOWN)) {
+    if (master.get_digital(DIGITAL_X) && master.get_digital(DIGITAL_UP)) {
       pros::motor_brake_mode_e_t preference = chassis.drive_brake_get();
-      // autonomous(); //this is actually what it should be
-   turn_example();
+      autonomous(); //this is actually what it should be
+
       chassis.drive_brake_set(preference);
     }
 
@@ -261,7 +263,7 @@ void opcontrol() {
   while (true) {
     // Gives you some extras to make EZ-Template ezier
     ez_template_extras();
-
+pros::lcd::print(0, "Pos: %f  Target: %f", liftRotation.get_position(), target1);
     // chassis.opcontrol_tank();  // Tank control
   chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
@@ -271,6 +273,9 @@ void opcontrol() {
     // . . .
     // Put more user control code here!
     // . . .
+// if (master.get_digital_new_press(DIGITAL_LEFT)) {
+//   setLift(40);
+// } 
 
     // el filpper
 if (master.get_digital(DIGITAL_RIGHT)) {
@@ -300,13 +305,17 @@ lift.move_voltage(0);
     //toggles/intake
 if (master.get_digital(DIGITAL_B)) {
 intake.move_voltage(-12000);
-claw.move_voltage(-12000);
+
 } else if (master.get_digital(DIGITAL_Y)) {
 intake.move_voltage(12000);
-claw.move_voltage(-12000);
-		} else {
+
+		} else if (master.get_digital(DIGITAL_DOWN)) {
+      intake.move_voltage(-3000);
+    } else {
 intake.move_voltage(0);
 		}
+
+
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
