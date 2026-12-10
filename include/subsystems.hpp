@@ -7,7 +7,8 @@ extern Drive chassis;
 
 // Your motors, sensors, etc. should go here.  Below are examples
 
-
+// inline pros::MotorGroup right_mg({-7, -8});
+// inline pros::MotorGroup left_mg({5, 4});
 inline pros::MotorGroup lift({3, -9}); // moonshot type lift
 inline pros::Rotation liftRotation(-20);
 inline pros::MotorGroup intake({6}); // something about pins

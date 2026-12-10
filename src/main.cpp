@@ -77,12 +77,13 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-    {"left4\n\nextra wallpin", left4pin},
-{"right3\n\nscore 3 on one pin bro", right3pin},
-{"left3\n\nscore 3 on one pin bro", left3pin},
+    
 {"right4\n\nextra wallpin", right4pin},
+    {"skills\n\nlike left but iwth matchlads", skills},
+    {"left4\n\nextra wallpin", left4pin},
 
-{"skills\n\nlike left but iwth matchlads", skills},
+
+
 
 
 
@@ -269,7 +270,10 @@ pros::lcd::print(0, "Pos: %f  Target: %f", liftRotation.get_position(), target1)
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-
+		// int dir = master.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
+		// int turn = master.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
+		// left_mg.move(-dir - turn);                      // Sets left motor voltage
+		// right_mg.move(-dir + turn);                     // Sets right motor voltage
     // . . .
     // Put more user control code here!
     // . . .

@@ -2,8 +2,8 @@
 
 void default_constants();
 
-void left3pin();
-void right3pin();
+// void left3pin();
+// void right3pin();
 void left4pin();
 void right4pin();
 void skills();
