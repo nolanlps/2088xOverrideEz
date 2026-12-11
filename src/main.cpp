@@ -77,8 +77,9 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+        {"right2\n\nalliance score 1", awpRight},
         {"skills\n\nlike left but iwth matchlads", skills},
-    {"right2\n\nalliance score 1", awpRight},
+
 {"right4\n\nextra wallpin", right4pin},
 
     {"left4\n\nextra wallpin", left4pin},
@@ -284,7 +285,7 @@ pros::lcd::print(0, "Pos: %f  Target: %f", liftRotation.get_position(), target1)
 
     // el filpper
 if (master.get_digital(DIGITAL_RIGHT)) {
-setTarget(33);
+setTarget(34);
 		} else {
       setTarget(0);
     }
