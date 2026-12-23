@@ -5,9 +5,9 @@ void leftdsr() {
 width = -38.1;
 length = -100;
     //'*180.0/M_PI' converts radians to degrees
-c = sensor2.get();
-a = sensor3.get();
-sideSensorReading = sensor4.get();
+c = sensor1.get(); //right side robot pov
+a = sensor2.get(); //left side robot pov
+sideSensorReading = sensor3.get(); //left
 
      opposite = c - a;
 
@@ -22,4 +22,6 @@ distanceFromCentreBackAccount4Angle = cos(theta * M_PI / 180.0) * distanceFromCe
 
 centreToWallSideAccount4Angle = centreToWallSideAccount4Angle / 25.4;
 distanceFromCentreBackAccount4Angle = distanceFromCentreBackAccount4Angle / 25.4;
+
+chassis.odom_xyt_set(centreToWallSideAccount4Angle, distanceFromCentreBackAccount4Angle, theta);
 };

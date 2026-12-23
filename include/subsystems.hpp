@@ -17,3 +17,6 @@ inline pros::MotorGroup intake({6}); // something about pins
 inline pros::Motor wrist(14); // flips the pin from the intake onto the claw
 // inline pros::Rotation wristRotation(14);
 inline pros::Motor claw(-11); // its a claw
+inline pros::Distance sensor1(15);
+inline pros::Distance sensor2(16);
+inline pros::Distance sensor3(17);
