@@ -46,10 +46,10 @@
 // More includes here...
 #include "autons.hpp"
 #include "subsystems.hpp"
-#include "functions.hpp"
-#include "flipperPID.hpp"
-#include "liftPID.hpp"
-#include "dsr.hpp"
+#include "functions/flipperPID.hpp"
+#include "functions/liftPID.hpp"
+#include "functions/dsr.hpp"
+#include "functions/claw.hpp"
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do
  * Motor, you can use the namespace with the following commented out line.

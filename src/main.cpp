@@ -40,6 +40,7 @@ void flipperFunc(void* param) {
 void liftFunc(void* param) {
 	while (true) {
 		liftLoop();
+    autoClaw();
 		pros::delay(10);
 	}
 }

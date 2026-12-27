@@ -20,3 +20,4 @@ inline pros::Motor claw(-11); // its a claw
 inline pros::Distance sensor1(15);
 inline pros::Distance sensor2(16);
 inline pros::Distance sensor3(17);
+inline pros::Distance clawDistance(18);
