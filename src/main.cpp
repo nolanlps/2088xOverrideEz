@@ -78,9 +78,10 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+                    {"skills\n\nlike left but iwth matchlads", skills},
       {"right2\n\nalliance score 1", awpRight},
 
-                {"skills\n\nlike left but iwth matchlads", skills},
+
 
                     {"right4\n\nextra wallpin", right4pin},
 
@@ -311,7 +312,7 @@ claw.move_voltage(0);
 
     // el lift
 if (master.get_digital(DIGITAL_L2)) {
-lift.move_voltage(-4000);
+lift.move_voltage(-8000);
 } else if (master.get_digital(DIGITAL_L1)) {
 lift.move_voltage(12000);
 		} else {
