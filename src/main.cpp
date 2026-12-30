@@ -78,12 +78,15 @@ lift.set_brake_mode(MOTOR_BRAKE_HOLD);
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-                    {"skills\n\nlike left but iwth matchlads", skills},
+                        {"skills\n\nlike left but iwth matchlads", skills},
+    {"right4\n\nextra wallpin", fakewallright},
+                        {"right4\n\nextra wallpin", right3pin},
+
       {"right2\n\nalliance score 1", awpRight},
 
 
 
-                    {"right4\n\nextra wallpin", right4pin},
+
 
 
                     {"left4\n\nextra wallpin", left4pin},
@@ -294,12 +297,7 @@ pros::lcd::print(0, "Pos: %f  Target: %f", liftRotation.get_position(), target1)
 //   setLift(40);
 // } 
 
-    // el filpper
-if (master.get_digital(DIGITAL_RIGHT)) {
-setTarget(34);
-		} else {
-      setTarget(0);
-    }
+
 
     // gg frickin claw
 		if (master.get_digital(DIGITAL_R1)) {
@@ -312,7 +310,7 @@ claw.move_voltage(0);
 
     // el lift
 if (master.get_digital(DIGITAL_L2)) {
-lift.move_voltage(-8000);
+lift.move_voltage(-6000);
 } else if (master.get_digital(DIGITAL_L1)) {
 lift.move_voltage(12000);
 		} else {
@@ -320,7 +318,13 @@ lift.move_voltage(0);
 		}
 
     //toggles/intake
-if (master.get_digital(DIGITAL_B)) {
+
+        // el filpper
+if (master.get_digital(DIGITAL_RIGHT)) {
+setTarget(31);
+intake.move_voltage(12000);
+		
+    } else if (master.get_digital(DIGITAL_B)) {
 intake.move_voltage(-12000);
 
 } else if (master.get_digital(DIGITAL_Y)) {
@@ -330,6 +334,7 @@ intake.move_voltage(12000);
       intake.move_voltage(-3000);
     } else {
 intake.move_voltage(0);
+setTarget(0);
 		}
 
 

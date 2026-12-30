@@ -309,7 +309,7 @@ void left4pin() {
     setLift(0);
 }
 
-void right4pin() {
+void right3pin() {
       chassis.odom_xyt_set(0, 0, 180);
     intake.move_voltage(-3000);
     pros::delay(500);
@@ -395,6 +395,81 @@ void right4pin() {
     chassis.pid_wait_quick_chain();
 }
 
+void fakewallright() {
+      chassis.odom_xyt_set(0, 0, 180);
+    intake.move_voltage(-3000);
+    pros::delay(500);
+    chassis.pid_odom_set(-4, DRIVE_SPEED);
+    chassis.pid_wait_quick_chain();
+        setLift(13);
+    chassis.pid_odom_set({{{-9_in, 10.5_in}, rev, 90}}, true);
+    chassis.pid_wait_quick_chain();
+        intake.move_voltage(0);
+    setLift(0);
+    pros::delay(400);
+    claw.move_voltage(-12000);
+    pros::delay(300);
+        chassis.pid_odom_set({{{0, 11.5}, fwd, 90}});
+    setLift(-7);
+    chassis.pid_wait();
+
+    chassis.pid_turn_set(38, TURN_SPEED);
+    chassis.pid_wait_quick_chain();
+    claw.move_voltage(12000);
+    chassis.pid_odom_set(-14.1, 40);
+    chassis.pid_wait_quick_chain();
+    pros::delay(300);
+    intake.move_voltage(12000);
+        chassis.pid_odom_set({{{10, 30.5}, fwd, 110}});
+    chassis.pid_wait_quick_chain();
+        chassis.pid_turn_set(90, TURN_SPEED);
+        chassis.pid_wait_quick_chain();
+        chassis.pid_odom_set(4, DRIVE_SPEED);
+        chassis.pid_wait_quick_chain();
+        pros::delay(200);
+    chassis.pid_odom_set({{{15, 11.4}, rev, 100}});
+chassis.pid_wait_until_index(0);
+wristFlip();
+setLift(28);
+chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(-92, TURN_SPEED);
+chassis.pid_wait_quick_chain();
+chassis.pid_odom_set(-7, DRIVE_SPEED);
+chassis.pid_wait_quick_chain();
+wristFlip();
+pros::delay(200);
+setLift(10);
+pros::delay(300);
+claw.move_voltage(-12000);
+pros::delay(200);
+chassis.pid_odom_set({{{2, 11.5}, fwd, 100}});
+chassis.pid_wait_quick_chain(); 
+
+setLift(0);
+intake.move_voltage(0);
+chassis.pid_turn_set(30, TURN_SPEED);
+chassis.pid_wait_quick_chain();
+claw.move_voltage(120000);
+chassis.pid_odom_set(-12.8, 50);
+chassis.pid_wait_quick_chain();
+pros::delay(200);
+pros::delay(300);
+// chassis.pid_odom_set({{{7, 12, 90}, fwd, 100}});
+chassis.pid_odom_set(12, DRIVE_SPEED);
+
+setLift(25);
+chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(93, TURN_SPEED);
+chassis.pid_wait_quick_chain();
+chassis.pid_odom_set({{{-10, 12}, rev, 90}});
+chassis.pid_wait_quick_chain();
+pros::delay(200);
+setLift(0);
+pros::delay(300);
+claw.move_voltage(-12000);
+chassis.pid_odom_set(5, DRIVE_SPEED);
+chassis.pid_wait_quick_chain();
+}
 
 void awpRight() {
         chassis.odom_xyt_set(0, 0, 180);
@@ -484,8 +559,282 @@ void awpRight() {
     chassis.pid_wait_quick_chain();
 }
 
-
 void skills() {
+     chassis.odom_xyt_set(0, 0, 180);
+    intake.move_voltage(-3000);
+    pros::delay(500);
+    chassis.pid_odom_set(-4, DRIVE_SPEED);
+    chassis.pid_wait_quick_chain();
+        setLift(13);
+    chassis.pid_odom_set({{{8.7_in, 10.2_in}, rev, 90}}, true);
+    chassis.pid_wait_quick_chain();
+        intake.move_voltage(0);
+    setLift(0);
+    pros::delay(400);
+    claw.move_voltage(-12000);
+    pros::delay(300);
+
+    chassis.pid_odom_set({{{-2, 11.5}, fwd, 90}});
+    setLift(0);
+    chassis.pid_wait();
+    chassis.pid_odom_set({{{10.7, 29}, rev, 100}});
+    chassis.pid_wait_quick_chain();
+    chassis.pid_odom_set(-6, 50);
+    chassis.pid_wait_quick_chain();
+    pros::delay(0);
+    claw.move_voltage(12000);
+    pros::delay(100);
+
+    // chassis.pid_swing_set(RIGHT_SWING, 45, -127, -60);
+    // chassis.pid_wait_quick_chain();
+    chassis.pid_turn_set(-8, 100);
+    chassis.pid_wait_quick_chain();
+    setLift(35);
+    pros::delay(700);
+    chassis.pid_odom_set(-18, DRIVE_SPEED);
+    pros::delay(300);
+    setLift(10);
+    pros::delay(500);
+    claw.move_voltage(-12000);
+    pros::delay(300);
+
+                       
+////////////////////
+
+//     chassis.pid_odom_set(15, DRIVE_SPEED); // second pin cup
+//     chassis.pid_wait_quick_chain();
+//     setLift(0);
+//     chassis.pid_turn_set(-46, TURN_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-24, DRIVE_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-4, 50);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(100);
+//     claw.move_voltage(12000);
+//     pros::delay(100);
+//     chassis.pid_turn_set(90, TURN_SPEED);
+//     setLift(40);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{21.5, 13}, rev, 70}});
+//     chassis.pid_wait_quick_chain();
+//     setLift(25);
+//     pros::delay(200);
+//     claw.move_voltage(-12000);
+//     pros::delay(500);
+
+// // frist matchload
+//     chassis.pid_odom_set({{{44.5, 11}, fwd, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     setLift(0);
+//     chassis.pid_turn_set(0, 80);
+//     chassis.pid_wait_quick_chain();
+//         claw.move_voltage(12000);
+//     chassis.pid_odom_set(-5.5, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(700);
+//     chassis.pid_odom_set(6.5, 80);
+//     chassis.pid_wait_quick_chain();
+//     setLift(55);
+//     chassis.pid_turn_set(92, TURN_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{23.2, 13}, rev, 80}});
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-7, 40);
+//     chassis.pid_wait_quick();
+
+//     setLift(40);
+//     pros::delay(500);
+//     claw.move_voltage(-12000);
+//     pros::delay(300);
+
+//     //second matchload
+//     chassis.pid_odom_set({{{46, 11}, fwd, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     setLift(0);
+//     pros::delay(500);
+//     claw.move_voltage(12000);
+//     chassis.pid_turn_set(0, 80);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-6, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(700);
+//     chassis.pid_odom_set(5, 80);
+//     chassis.pid_wait_quick_chain();
+//     setLift(70);
+//     chassis.pid_turn_set(95, TURN_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{23.2, 14}, rev, 80}});
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-7, 40);
+//     chassis.pid_wait_quick();
+
+//     setLift(50);
+//     pros::delay(500);
+//     claw.move_voltage(-12000);
+//     pros::delay(300);
+
+//     //second goal pin
+//         chassis.pid_odom_set({{{45.5, 11}, fwd, DRIVE_SPEED}});
+//         setLift(0);
+//         chassis.pid_wait_quick_chain();
+//     pros::delay(500);
+//     claw.move_voltage(12000);
+//     chassis.pid_turn_set(0, 80);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-4, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(300);
+//     chassis.pid_odom_set(6, DRIVE_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_turn_set(170, TURN_SPEED);
+//     claw.move_voltage(0);
+//     setLift(10);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{42.5, 32}, rev, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(1000);
+//     setLift(0);
+//     pros::delay(200);
+//     claw.move_voltage(-12000);
+//     pros::delay(200); 
+
+
+//     // score second
+//             chassis.pid_odom_set({{{49, 16}, fwd, DRIVE_SPEED}});
+//         setLift(0);
+//         chassis.pid_wait_quick_chain();
+//     pros::delay(500);
+//     claw.move_voltage(12000);
+//     chassis.pid_turn_set(-1, 80);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-5.5, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(300);
+//     chassis.pid_odom_set({{{46, 13}, fwd, 60}});
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_turn_set(172, TURN_SPEED);
+//     setLift(30);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{41, 31.5}, rev, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(600);
+//     setLift(10);
+
+//         pros::delay(200);
+//     claw.move_voltage(-12000);
+//     pros::delay(200);
+
+//         // score 
+//             chassis.pid_odom_set({{{48.3, 16}, fwd, DRIVE_SPEED}});
+//         setLift(0);
+//         chassis.pid_wait_quick_chain();
+//     pros::delay(500);
+//     claw.move_voltage(12000);
+//     chassis.pid_turn_set(0, 80);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-5.5, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(300);
+//     chassis.pid_odom_set({{{46, 13}, fwd, 60}});
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_turn_set(173, TURN_SPEED);
+//     setLift(45);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{42, 32.5}, rev, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(600);
+//     setLift(20);
+
+//         pros::delay(200);
+//     claw.move_voltage(-12000);
+//     pros::delay(200);
+
+
+//         // score 
+//             chassis.pid_odom_set({{{48, 17}, fwd, DRIVE_SPEED}});
+//         setLift(0);
+//         chassis.pid_wait_quick_chain();
+//     pros::delay(500);
+//     claw.move_voltage(12000);
+//     chassis.pid_turn_set(0, 80);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-6, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(300);
+//     chassis.pid_odom_set({{{46, 13}, fwd, 60}});
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_turn_set(173, TURN_SPEED);
+//     setLift(53);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set({{{42, 32.5}, rev, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(400);
+//     setLift(40);
+
+//         pros::delay(200);
+//     claw.move_voltage(-12000);
+//     pros::delay(200);
+
+    
+//         // toggles
+//             chassis.pid_odom_set({{{48, 17}, fwd, DRIVE_SPEED}});
+//         setLift(0);
+//         chassis.pid_wait_quick_chain();
+//     pros::delay(500);
+//     claw.move_voltage(12000);
+//     chassis.pid_turn_set(5, 80);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(-7, 70);
+//     chassis.pid_wait_quick_chain();
+//     pros::delay(400);
+
+// //acc toggles
+
+//     chassis.pid_odom_set({{{48.5, 56}, fwd, DRIVE_SPEED}});
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_turn_set(90, TURN_SPEED);
+//     setLift(15);
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_odom_set(4, DRIVE_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     setLift(-5);
+//     pros::delay(300);
+
+//     chassis.pid_odom_set(-12, DRIVE_SPEED);
+//     chassis.pid_wait_quick_chain();
+//     setLift(70);  
+// chassis.pid_turn_set(-4, TURN_SPEED);
+// chassis.pid_wait_quick_chain();
+// chassis.pid_odom_set(-17, 80);
+//     chassis.pid_wait();
+//     pros::delay(200);
+//     setLift(50);
+
+//         pros::delay(400);
+//     claw.move_voltage(-12000);
+//     pros::delay(200);
+// setLift(0);
+//     chassis.pid_odom_set({{{20, 83}, fwd, DRIVE_SPEED}});
+
+
+//     chassis.pid_wait_quick_chain();
+//     chassis.pid_turn_set(42, TURN_SPEED);
+//         chassis.pid_wait_quick_chain();
+
+//     chassis.pid_odom_set(-25, DRIVE_SPEED);
+//         //  chassis.pid_odom_set({{{-7, 50}, rev, DRIVE_SPEED}});
+
+// chassis.pid_wait_quick_chain();
+//          setLift(15);
+// pros::delay(200);
+// setTarget(27);
+    
+     
+}
+
+
+void skills1() {
      chassis.odom_xyt_set(0, 0, 180);
      setLift(0);
     intake.move_voltage(-3000);
